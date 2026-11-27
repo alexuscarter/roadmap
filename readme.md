@@ -22,6 +22,7 @@ One small project a day, hand-coded in HTML, CSS and JavaScript, then TypeScript
 | 2 | Responsive pricing page | CSS grid, media queries, styled switch, cards rendered from a JS object, monthly/yearly toggle | [day-02](day-02) |
 | 3 | Accessible contact form | `FormData`, custom validation messages, `aria-invalid` + `aria-describedby`, `validity`, live character counter, focus on first error | [day-03](day-03) |
 | 4 | Tip and bill splitter | `Number()` on input strings, `toFixed(2)`, a divide-by-zero guard inside `calculate()`, tip buttons with `aria-pressed`, custom tip, Reset enabled only when something changed | [day-04](day-04) |
+| 5 | Expense list | `map` + template strings to render rows, `filter` for category chips, `reduce` for the overall, shown and per-category totals (an object as a lookup table) | [day-05](day-05) |
 
 ## How each project is built
 

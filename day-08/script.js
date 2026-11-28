@@ -22,12 +22,33 @@ const makeCounter = (start) => {
 
 cards.forEach((card) => {
   const countEl = card.querySelector(".count");
+  const minusBtn = card.querySelector(".minus-button");
+  const resetBtn = card.querySelector(".reset-button");
   const addBtn = card.querySelector(".add-button");
   const startCount = Number(countEl.textContent);
   const counter = makeCounter(startCount);
 
+  const render = () => {
+    const count = counter.getCount();
+    countEl.textContent = count;
+    minusBtn.disabled = count === 0;
+    resetBtn.disabled = count === 0;
+  };
+
   addBtn.addEventListener("click", () => {
     counter.add();
-    countEl.textContent = counter.getCount();
+    render();
   });
+
+  minusBtn.addEventListener("click", () => {
+    counter.subtract();
+    render();
+  });
+
+  resetBtn.addEventListener("click", () => {
+    counter.reset();
+    render();
+  });
+
+  render();
 });

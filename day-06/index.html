@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- THEME: your JS sets data-theme="light" or "dark" on this <html> element.
+     style.css swaps every color token based on it. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Day 06 · Theme toggle</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="#">Field notes</a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="#" aria-current="page">Notes</a>
+        <a href="#">Archive</a>
+        <a href="#">About</a>
+      </nav>
+
+      <!-- TOGGLE: aria-pressed="true" means dark mode is on (and styles it).
+           The label stays "Dark mode"; the pressed state says whether it's on. -->
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <svg class="theme-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+        Dark mode
+      </button>
+    </header>
+
+    <main class="page">
+      <header class="intro">
+        <p class="eyebrow">Theme toggle</p>
+        <h1>Notes on building in public</h1>
+        <p class="meta">Nov 28, 2026 · 4 min read</p>
+        <p class="lead">
+          Small, honest notes from a front-end roadmap: what I built each day,
+          what broke, and what I would do differently next time.
+        </p>
+      </header>
+
+      <section class="notes" aria-labelledby="notes-title">
+        <h2 class="section-title" id="notes-title">Recent notes</h2>
+
+        <ul class="note-grid">
+          <li class="note">
+            <span class="tag">Day 5</span>
+            <h3 class="note-title">Totals with reduce</h3>
+            <p class="note-text">An object as a lookup table, and why the starting value matters.</p>
+            <p class="note-date">Nov 27</p>
+          </li>
+          <li class="note">
+            <span class="tag">Day 4</span>
+            <h3 class="note-title">Strings are not numbers</h3>
+            <p class="note-text">Every input value is text until you say otherwise.</p>
+            <p class="note-date">Nov 26</p>
+          </li>
+          <li class="note">
+            <span class="tag">Day 3</span>
+            <h3 class="note-title">Forms that explain</h3>
+            <p class="note-text">Error messages that sit next to the field they belong to.</p>
+            <p class="note-date">Nov 25</p>
+          </li>
+        </ul>
+
+        <aside class="callout">
+          <svg class="callout-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <div>
+            <p class="callout-title">Your theme is saved</p>
+            <p class="callout-text">
+              Pick light or dark once and this page remembers it. On your first
+              visit it follows your device setting.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

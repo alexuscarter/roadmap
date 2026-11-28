@@ -1,0 +1,399 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* ---------- Colors ---------- */
+  --color-bg: #f6f3ee;
+  --color-surface: #ffffff;
+  --color-surface-muted: #efeae2;
+  --color-border: #ddd6cb;
+
+  --color-text: #17161a;
+  --color-text-muted: #5e5a63;
+
+  --color-accent: #4b3bff;
+  --color-on-accent: #ffffff;
+  --color-accent-soft: #ece9ff;
+
+  --color-success: #1f7a4d;
+  --color-success-soft: #dff3e8;
+  --color-danger: #c62f3a;
+  --color-danger-soft: #fbe4e6;
+
+  /* ---------- Font ---------- */
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---------- Type scale (size / line height / letter spacing) ----------
+     label/16 and label/14 use the body-16 and body-14 sizes
+     with --weight-semibold. */
+  --text-display: 3rem; /* 48px */
+  --leading-display: 3.5rem; /* 56px */
+  --tracking-display: -0.02em;
+
+  --text-heading-32: 2rem;
+  --leading-heading-32: 2.5rem;
+  --tracking-heading-32: -0.01em;
+
+  --text-heading-24: 1.5rem;
+  --leading-heading-24: 2rem;
+  --tracking-heading-24: -0.005em;
+
+  --text-heading-20: 1.25rem;
+  --leading-heading-20: 1.75rem;
+
+  --text-body-18: 1.125rem;
+  --leading-body-18: 1.75rem;
+
+  --text-body-16: 1rem;
+  --leading-body-16: 1.5rem;
+
+  --text-body-14: 0.875rem;
+  --leading-body-14: 1.25rem;
+
+  --text-caption: 0.75rem; /* 12px, Medium, uppercase */
+  --leading-caption: 1rem;
+  --tracking-caption: 0.02em;
+
+  /* ---------- Spacing ---------- */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 8px;
+  --radius-md: 12px; /* buttons */
+  --radius-lg: 20px; /* cards */
+  --radius-pill: 999px;
+
+  /* ---------- Borders and focus ---------- */
+  --border-width: 1px;
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 2px;
+
+  /* ---------- Page layout ---------- */
+  --page-padding: 80px;
+  --page-padding-mobile: 24px;
+
+  /* var() does not work inside media queries, so write the
+     breakpoint as a number: @media (max-width: 768px) { ... } */
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-16);
+  line-height: var(--leading-body-16);
+  font-weight: var(--weight-regular);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- Project styles go below ---------- */
+
+/* ---------- Dark theme ----------
+   Same token names, dark values. Your JS sets data-theme="dark"
+   on <html>, and every rule that uses a token follows. */
+:root {
+  color-scheme: light; /* native bits (scrollbars, form controls) match */
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #121115;
+  --color-surface: #1c1b21;
+  --color-surface-muted: #26242c;
+  --color-border: #38353f;
+  --color-text: #f4f2ee;
+  --color-text-muted: #a8a3b0;
+  --color-accent: #8e84ff;
+  --color-on-accent: #121115;
+  --color-accent-soft: #2a2650;
+}
+
+/* the switch fades instead of flashing */
+body {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding: var(--space-20) var(--page-padding);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.logo {
+  font-size: var(--text-heading-20);
+  line-height: var(--leading-heading-20);
+  font-weight: var(--weight-semibold);
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+}
+
+.nav a {
+  color: var(--color-text-muted);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+.nav a:hover {
+  color: var(--color-text);
+}
+
+/* ---------- Toggle ---------- */
+.theme-toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-16) var(--space-8) 14px;
+  font: inherit;
+  font-size: var(--text-body-14);
+  line-height: var(--leading-body-14);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  background-color: var(--color-surface-muted);
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.theme-toggle-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-border);
+}
+
+/* PRESSED (dark mode on): your JS sets aria-pressed="true" */
+.theme-toggle[aria-pressed="true"] {
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+.theme-toggle[aria-pressed="true"] .theme-toggle-icon {
+  fill: currentColor; /* the moon fills in */
+}
+
+.theme-toggle:focus-visible,
+.nav a:focus-visible,
+.logo:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* ---------- Page ---------- */
+.page {
+  width: 100%;
+  max-width: calc(1040px + 2 * var(--page-padding-mobile));
+  margin: 0 auto;
+  padding: var(--space-64) var(--page-padding-mobile) var(--space-96);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+}
+
+.intro {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.eyebrow {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  letter-spacing: var(--tracking-caption);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.intro h1 {
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--weight-bold);
+}
+
+.meta {
+  font-size: var(--text-body-14);
+  line-height: var(--leading-body-14);
+  color: var(--color-text-muted);
+}
+
+.lead {
+  font-size: var(--text-body-18);
+  line-height: var(--leading-body-18);
+  color: var(--color-text-muted);
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.section-title {
+  font-size: var(--text-heading-24);
+  line-height: var(--leading-heading-24);
+  letter-spacing: var(--tracking-heading-24);
+  font-weight: var(--weight-semibold);
+}
+
+/* three equal cards, one column on phones */
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-20);
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-24);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.tag {
+  padding: var(--space-4) 10px;
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  letter-spacing: var(--tracking-caption);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  border-radius: var(--radius-pill);
+}
+
+.note-title {
+  font-size: var(--text-heading-20);
+  line-height: var(--leading-heading-20);
+  font-weight: var(--weight-semibold);
+}
+
+.note-text {
+  font-size: var(--text-body-14);
+  line-height: var(--leading-body-14);
+  color: var(--color-text-muted);
+}
+
+.note-date {
+  margin-top: auto; /* dates line up at the bottom of each card */
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  color: var(--color-text-muted);
+}
+
+.callout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-20) var(--space-24);
+  background-color: var(--color-surface-muted);
+  border-radius: var(--radius-lg);
+}
+
+.callout-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  fill: var(--color-accent);
+}
+
+.callout-title {
+  font-weight: var(--weight-semibold);
+}
+
+.callout-text {
+  font-size: var(--text-body-14);
+  line-height: var(--leading-body-14);
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .theme-toggle {
+    transition: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    padding: var(--space-16);
+  }
+
+  /* the nav would crowd the toggle, so it hides on phones */
+  .nav {
+    display: none;
+  }
+
+  .page {
+    padding-top: var(--space-48);
+    padding-left: var(--space-16);
+    padding-right: var(--space-16);
+    gap: var(--space-32);
+  }
+
+  .intro h1 {
+    font-size: var(--text-heading-32);
+    line-height: var(--leading-heading-32);
+    letter-spacing: var(--tracking-heading-32);
+  }
+
+  .lead {
+    font-size: var(--text-body-16);
+    line-height: var(--leading-body-16);
+  }
+
+  .note-grid {
+    grid-template-columns: 1fr;
+  }
+}

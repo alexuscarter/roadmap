@@ -23,6 +23,7 @@ One small project a day, hand-coded in HTML, CSS and JavaScript, then TypeScript
 | 3 | Accessible contact form | `FormData`, custom validation messages, `aria-invalid` + `aria-describedby`, `validity`, live character counter, focus on first error | [day-03](day-03) |
 | 4 | Tip and bill splitter | `Number()` on input strings, `toFixed(2)`, a divide-by-zero guard inside `calculate()`, tip buttons with `aria-pressed`, custom tip, Reset enabled only when something changed | [day-04](day-04) |
 | 5 | Expense list | `map` + template strings to render rows, `filter` for category chips, `reduce` for the overall, shown and per-category totals (an object as a lookup table) | [day-05](day-05) |
+| 6 | Theme toggle with saved choice | Dark tokens under `[data-theme]`, `aria-pressed` toggle, `localStorage` + `JSON.stringify`/`parse`, `matchMedia` for the first visit, apply once on load | [day-06](day-06) |
 
 ## How each project is built
 

@@ -1,0 +1,209 @@
+/* ---------- Header ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-20) var(--page-padding);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+header .brand {
+  font-size: var(--text-heading-20);
+  line-height: var(--leading-heading-20);
+  font-weight: var(--weight-semibold);
+}
+
+header .date {
+  font-size: var(--text-body-14);
+  line-height: var(--leading-body-14);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Main ---------- */
+main {
+  display: grid;
+  gap: var(--space-48);
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-top: var(--space-64);
+  padding-bottom: var(--space-96);
+}
+
+/* ---------- Intro ---------- */
+.hero {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.eyebrow {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caption);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.hero h1 {
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--weight-bold);
+}
+
+.hero p {
+  font-size: var(--text-body-18);
+  line-height: var(--leading-body-18);
+  color: var(--color-text-muted);
+  max-width: 640px;
+}
+
+/* ---------- Cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-24);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-24);
+  padding: var(--space-32);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.card-label {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card h2 {
+  font-size: var(--text-heading-20);
+  line-height: var(--leading-heading-20);
+  font-weight: var(--weight-semibold);
+}
+
+.card-label p {
+  font-size: var(--text-body-14);
+  line-height: var(--leading-body-14);
+  color: var(--color-text-muted);
+}
+
+.count {
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--weight-bold);
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.counter-buttons {
+  display: flex;
+  gap: var(--space-12);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.counter-button {
+  display: grid;
+  place-items: center;
+  width: var(--space-48);
+  height: var(--space-48);
+  border-radius: var(--radius-pill);
+}
+
+.add-button {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border: none;
+}
+
+.minus-button {
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+}
+
+.reset-button {
+  padding: var(--space-8) var(--space-16);
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  font-size: var(--text-body-14);
+  line-height: var(--leading-body-14);
+  font-weight: var(--weight-semibold);
+}
+
+/* ---------- States ---------- */
+.minus-button:hover:not(:disabled),
+.reset-button:hover:not(:disabled) {
+  background-color: var(--color-surface-muted);
+}
+
+.add-button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.minus-button:disabled {
+  background-color: var(--color-surface-muted);
+  border-color: transparent;
+  color: var(--color-text-muted);
+}
+
+.reset-button:disabled {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 768px) {
+  header {
+    padding-inline: var(--page-padding-mobile);
+  }
+
+  main {
+    gap: var(--space-32);
+    padding: var(--space-32) var(--page-padding-mobile) var(--space-64);
+  }
+
+  .hero h1 {
+    font-size: var(--text-heading-32);
+    line-height: var(--leading-heading-32);
+    letter-spacing: var(--tracking-heading-32);
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+}
+
+/* Between phone and desktop, keep a side gutter so the cards never touch the edge */
+@media (min-width: 769px) and (max-width: 1200px) {
+  main {
+    padding-inline: var(--page-padding);
+  }
+}

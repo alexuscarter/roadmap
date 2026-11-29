@@ -25,6 +25,7 @@ One small project a day, hand-coded in HTML, CSS and JavaScript, then TypeScript
 | 5 | Expense list | `map` + template strings to render rows, `filter` for category chips, `reduce` for the overall, shown and per-category totals (an object as a lookup table) | [day-05](day-05) |
 | 6 | Theme toggle with saved choice | Dark tokens under `[data-theme]`, `aria-pressed` toggle, `localStorage` + `JSON.stringify`/`parse`, `matchMedia` for the first visit, apply once on load | [day-06](day-06) |
 | 8 | Multi-counter | A `makeCounter()` closure (each card keeps its own private count), `card.querySelector` to scope each card, one `render()` per card that sets the count and `disabled` at zero, run once on load | [day-08](day-08) |
+| 9 | To-do list | Event delegation: one `click` and one `change` listener on the `<ul>` handle every row, including rows added later (`closest`, `e.target`); `createElement` to build rows; `trim()` + a falsy check on empty input; one `render()` for the open count and the empty state | [day-09](day-09) |
 
 ## How each project is built
 

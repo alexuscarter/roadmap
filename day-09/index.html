@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../template/style.css" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Day 9 · To-do list</title>
+  </head>
+  <body>
+    <header>
+      <p class="brand">Short list</p>
+      <p class="date">Wed, Dec 2</p>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">To-do list</span>
+        <h1>Three things left</h1>
+        <p>
+          Type a task and press Add. Tick it when it's done, or delete it with
+          the ×. The count only counts what's still open.
+        </p>
+      </section>
+
+      <section class="list-card" aria-labelledby="list-title">
+        <form class="add-form" id="add-form">
+          <label class="add-label" for="task-input">New task</label>
+          <div class="field-row">
+            <input
+              class="task-input"
+              id="task-input"
+              type="text"
+              placeholder="Add a task…"
+              autocomplete="off"
+              required
+            />
+            <button class="add-button" type="submit">Add</button>
+          </div>
+        </form>
+
+        <div class="list-header">
+          <h2 id="list-title">Today</h2>
+          <p class="count" aria-live="polite">3 left</p>
+        </div>
+
+        <!--
+          One task looks like this. Your createItem() builds exactly this shape:
+
+          <li class="task">            (add "is-done" when it's ticked)
+            <label class="task-label">
+              <input class="task-check" type="checkbox" />
+              <span class="task-text">Buy stamps</span>
+            </label>
+            <button class="delete" type="button" aria-label="Delete Buy stamps">
+              ×
+            </button>
+          </li>
+        -->
+        <ul class="task-list" id="task-list">
+          <li class="task is-done">
+            <label class="task-label">
+              <input class="task-check" type="checkbox" checked />
+              <span class="task-text">Book the dentist</span>
+            </label>
+            <button class="delete" type="button" aria-label="Delete Book the dentist">×</button>
+          </li>
+          <li class="task">
+            <label class="task-label">
+              <input class="task-check" type="checkbox" />
+              <span class="task-text">Reply to the studio email</span>
+            </label>
+            <button class="delete" type="button" aria-label="Delete Reply to the studio email">×</button>
+          </li>
+          <li class="task">
+            <label class="task-label">
+              <input class="task-check" type="checkbox" />
+              <span class="task-text">Pick up film from the lab</span>
+            </label>
+            <button class="delete" type="button" aria-label="Delete Pick up film from the lab">×</button>
+          </li>
+          <li class="task is-done">
+            <label class="task-label">
+              <input class="task-check" type="checkbox" checked />
+              <span class="task-text">Water the plants</span>
+            </label>
+            <button class="delete" type="button" aria-label="Delete Water the plants">×</button>
+          </li>
+          <li class="task">
+            <label class="task-label">
+              <input class="task-check" type="checkbox" />
+              <span class="task-text">Draft the Day 9 README</span>
+            </label>
+            <button class="delete" type="button" aria-label="Delete Draft the Day 9 README">×</button>
+          </li>
+        </ul>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>Nothing on the list</h3>
+          <p>Add a task above. Ticked tasks stay until you delete them.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
